@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Edit and save">
+  <path d="M14 42 L42 14 L46 18 L18 46 Z" fill="#33415c"/>
+  <path d="M18 46 L46 18 L50 22 L22 50 Z" fill="#4c5c7d"/>
+  <path d="M42 14 L48 8 L52 12 L46 18 Z" fill="#f08c2e"/>
+  <path d="M46 18 L52 12 L56 16 L50 22 Z" fill="#d9731f"/>
+  <path d="M14 42 L22 50 L8 56 Z" fill="#cfd8e4"/>
+  <path d="M8 56 L10.8 49.6 L14.4 53.2 Z" fill="#33415c"/>
+</svg>

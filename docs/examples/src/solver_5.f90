@@ -33,3 +33,4 @@ endprogram solver
 !as solver
 !run solver_5 solver
 !run solver_5_cat cat results.xml
+!image solver_5_cat

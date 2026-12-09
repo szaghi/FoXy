@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="517" height="386" viewBox="0 0 517 386">
+<rect width="517" height="386" rx="8" fill="#282c34"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/>
+<circle cx="58" cy="16" r="6" fill="#27c93f"/>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#dcdfe4" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#98c379">$</tspan> cat results.xml</tspan>
+<tspan x="18" y="78">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</tspan>
+<tspan x="18" y="97">&lt;results case=&quot;cavity&quot; steps=&quot;500&quot;&gt;</tspan>
+<tspan x="18" y="116">  &lt;snapshot step=&quot;100&quot; time=&quot;0.100&quot;&gt;</tspan>
+<tspan x="18" y="135">    &lt;residual&gt;converged &amp;amp; stable&lt;/residual&gt;</tspan>
+<tspan x="18" y="154">    &lt;pressure format=&quot;ascii&quot;&gt;1.000 0.500 0.333&lt;/pressure&gt;</tspan>
+<tspan x="18" y="173">  &lt;/snapshot&gt;</tspan>
+<tspan x="18" y="192">  &lt;snapshot step=&quot;300&quot; time=&quot;0.300&quot;&gt;</tspan>
+<tspan x="18" y="211">    &lt;residual&gt;converged &amp;amp; stable&lt;/residual&gt;</tspan>
+<tspan x="18" y="230">    &lt;pressure format=&quot;ascii&quot;&gt;0.333 0.167 0.111&lt;/pressure&gt;</tspan>
+<tspan x="18" y="249">  &lt;/snapshot&gt;</tspan>
+<tspan x="18" y="268">  &lt;snapshot step=&quot;500&quot; time=&quot;0.500&quot;&gt;</tspan>
+<tspan x="18" y="287">    &lt;residual&gt;converged &amp;amp; stable&lt;/residual&gt;</tspan>
+<tspan x="18" y="306">    &lt;pressure format=&quot;ascii&quot;&gt;0.200 0.100 0.067&lt;/pressure&gt;</tspan>
+<tspan x="18" y="325">  &lt;/snapshot&gt;</tspan>
+<tspan x="18" y="344">  &lt;!-- 3 snapshots --&gt;</tspan>
+<tspan x="18" y="363">&lt;/results&gt;</tspan>
+</text></svg>

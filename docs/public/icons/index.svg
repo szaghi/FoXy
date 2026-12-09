@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Huge files, little memory">
+  <path d="M32 32 L32 56 L6 44 Z" fill="#3d4b69"/>
+  <path d="M32 32 L58 44 L32 56 Z" fill="#33415c"/>
+  <path d="M32 20 L32 44 L6 32 Z" fill="#33415c"/>
+  <path d="M32 20 L58 32 L32 44 Z" fill="#3d4b69"/>
+  <path d="M32 8 L32 32 L6 20 Z" fill="#4c5c7d"/>
+  <path d="M32 8 L58 20 L32 32 Z" fill="#3d4b69"/>
+  <path d="M44 26 L54 21 L54 29 L44 34 Z" fill="#f08c2e"/>
+</svg>

@@ -37,3 +37,18 @@
 .fx-casts img {
   max-width: 100%;
 }
+
+/* the home page gallery: terminal captures of the examples, side by side where the page is wide enough */
+.fx-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+  margin: 1.4rem 0;
+}
+.fx-gallery img {
+  max-width: 100%;
+}
+.fx-gallery p {
+  margin: 0.4rem 0;
+}

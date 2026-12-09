@@ -21,3 +21,4 @@ do s=1, size(sources)
 enddo
 endprogram check_wellformed
 !run check_wellformed check_wellformed
+!image check_wellformed

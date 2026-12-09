@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Write any size">
+  <path d="M22 6 L32 6 L32 58 L16 28 Z" fill="#8499bf"/>
+  <path d="M32 6 L42 6 L48 28 L32 58 Z" fill="#cfd8e4"/>
+  <path d="M32 34 L32 54" fill="none" stroke="#1e2a38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 24.5 L36.5 29 L32 33.5 L27.5 29 Z" fill="#f5a462"/>
+  <path d="M22 6 L42 6 L41 12 L23 12 Z" fill="#9fb2d4"/>
+</svg>

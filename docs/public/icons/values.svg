@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Numbers, not strings">
+  <path d="M32 46 L5 46 L12.91 26.91 Z" fill="#33415c"/>
+  <path d="M32 46 L12.91 26.91 L32 19 Z" fill="#4c5c7d"/>
+  <path d="M32 46 L32 19 L51.09 26.91 Z" fill="#3d4b69"/>
+  <path d="M32 46 L51.09 26.91 L59 46 Z" fill="#4c5c7d"/>
+  <path d="M17 46 L19.01 38.5 L24.5 33.01 L32 31 L39.5 33.01 L44.99 38.5 L47 46 Z" fill="#eef2f7"/>
+  <path d="M29.4 47.2 L45.54 28.66 L34.6 44.8 Z" fill="#f08c2e"/>
+  <path d="M28 46 L32 42 L36 46 L32 50 Z" fill="#33415c"/>
+  <path d="M4 50 L60 50 L60 56 L4 56 Z" fill="#3d4b69"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="542" height="196" viewBox="0 0 542 196">
+<rect width="542" height="196" rx="8" fill="#282c34"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/>
+<circle cx="58" cy="16" r="6" fill="#27c93f"/>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#dcdfe4" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#98c379">$</tspan> check_wellformed</tspan>
+<tspan x="18" y="78">&lt;a&gt;&lt;b/&gt;&lt;/a&gt;: well-formed</tspan>
+<tspan x="18" y="97">&lt;a x=&quot;1&quot; x=&quot;2&quot;/&gt;: line 1: duplicate attribute &quot;x&quot; in tag &lt;a&gt;</tspan>
+<tspan x="18" y="116">&lt;a/&gt;&lt;b/&gt;: line 1: second root tag &lt;b&gt;</tspan>
+<tspan x="18" y="135">&lt;a&gt;1 &lt; 2&lt;/a&gt;: line 1: character &#x27;&lt;&#x27; not starting a tag</tspan>
+<tspan x="18" y="154">&lt;a&gt;\xFF&lt;/a&gt;: line 1: invalid UTF-8 byte 0xFF</tspan>
+<tspan x="18" y="173">&lt;a&gt;R&amp;D&lt;/a&gt;: line 1: malformed reference &quot;&amp;D&quot;</tspan>
+</text></svg>

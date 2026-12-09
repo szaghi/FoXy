@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="533" height="557" viewBox="0 0 533 557">
+<rect width="533" height="557" rx="8" fill="#282c34"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/>
+<circle cx="58" cy="16" r="6" fill="#27c93f"/>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#dcdfe4" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#98c379">$</tspan> solver</tspan>
+<tspan x="18" y="78">case.xml has 18 tags</tspan>
+<tspan x="18" y="97">case name=cavity version=2</tspan>
+<tspan x="18" y="116">  mesh</tspan>
+<tspan x="18" y="135">    grid ni=64 nj=32 nk=1</tspan>
+<tspan x="18" y="154">    domain: 0.0 1.0 0.0 0.5 0.0 0.0</tspan>
+<tspan x="18" y="173">  time</tspan>
+<tspan x="18" y="192">    dt unit=s: 1.0e-3</tspan>
+<tspan x="18" y="211">    steps: 500</tspan>
+<tspan x="18" y="230">    adaptive: true</tspan>
+<tspan x="18" y="249">  fluid name=air</tspan>
+<tspan x="18" y="268">    density unit=kg/m3: 1.225</tspan>
+<tspan x="18" y="287">    viscosity unit=Pa s: 1.8e-5</tspan>
+<tspan x="18" y="306">  boundary side=west type=inflow</tspan>
+<tspan x="18" y="325">    velocity: 1.0 0.0 0.0</tspan>
+<tspan x="18" y="344">  boundary side=east type=outflow</tspan>
+<tspan x="18" y="363">  boundary side=north type=wall</tspan>
+<tspan x="18" y="382">  boundary side=south type=wall</tspan>
+<tspan x="18" y="401">  output every=100: results.xml</tspan>
+<tspan x="18" y="420">  notes: Lid-driven cavity &amp; inflow, after &lt;paper ref=&quot;1&quot;&gt;.</tspan>
+<tspan x="18" y="439">boundary west: inflow</tspan>
+<tspan x="18" y="458">boundary east: outflow</tspan>
+<tspan x="18" y="477">boundary north: wall</tspan>
+<tspan x="18" y="496">boundary south: wall</tspan>
+<tspan x="18" y="515">closed boundaries: 3 (east, ...)</tspan>
+<tspan x="18" y="534">walls: north south</tspan>
+</text></svg>

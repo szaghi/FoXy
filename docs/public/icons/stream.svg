@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stream with your callbacks">
+  <path d="M4 14 L14 14 L28 32 L18 32 Z" fill="#33415c"/>
+  <path d="M18 32 L28 32 L14 50 L4 50 Z" fill="#3d4b69"/>
+  <path d="M20 14 L30 14 L44 32 L34 32 Z" fill="#3d4b69"/>
+  <path d="M34 32 L44 32 L30 50 L20 50 Z" fill="#4c5c7d"/>
+  <path d="M36 14 L46 14 L60 32 L50 32 Z" fill="#f08c2e"/>
+  <path d="M50 32 L60 32 L46 50 L36 50 Z" fill="#d9731f"/>
+</svg>

@@ -50,3 +50,4 @@ contains
 endprogram solver
 !as solver
 !run solver_3 solver
+!image solver_3

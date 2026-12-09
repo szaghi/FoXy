@@ -1,36 +1,96 @@
 <div align="center">
 
-<img src="docs/public/logo.svg" alt="FoXy logo: a low-poly arctic fox whose eyes and white blaze read &lt;/&gt;" width="112">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="docs/public/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/public/logo.svg">
+  <img src="docs/public/logo.svg" alt="FoXy, a low-poly arctic fox whose eyes and white blaze read &lt;/&gt;" width="320">
+</picture>
 
-# FoXy
-#### Fortran XML for poor people
+#### *Read, query, edit and write XML from modern Fortran*
 
-[![GitHub tag](https://img.shields.io/github/v/tag/szaghi/FoXy)](https://github.com/szaghi/FoXy/tags)
-[![GitHub issues](https://img.shields.io/github/issues/szaghi/FoXy)](https://github.com/szaghi/FoXy/issues)
+### **Fo**rtran **X**ML librar**y** for poor people
+
+> A DOM for documents, an index for huge files, a streaming parser with your own callbacks, a writer for any size:
+> pure Fortran 2008, no C, one module (`use foxy`).
+
+[![Version](https://img.shields.io/github/v/release/szaghi/FoXy?label=version)](https://github.com/szaghi/FoXy/releases)
 [![CI](https://github.com/szaghi/FoXy/actions/workflows/ci.yml/badge.svg)](https://github.com/szaghi/FoXy/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://szaghi.github.io/FoXy/coverage.json)](https://github.com/szaghi/FoXy/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-GPLv3%20%7C%20BSD%20%7C%20MIT-blue.svg)](#copyrights)
+[![Fortran](https://img.shields.io/badge/Fortran-modern-734f96?logo=fortran&logoColor=white)](https://fortran-lang.org/)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue)](LICENSE.gpl3.md)
+[![License: BSD-2](https://img.shields.io/badge/license-BSD--2--Clause-blue)](LICENSE.bsd-2.md)
+[![License: BSD-3](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE.bsd-3.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE.mit.md)
 
-> Read, query, edit and write XML from modern Fortran: a DOM for documents, an index for huge files, a streaming parser
-> with your own callbacks, a writer for any size. Pure Fortran 2008, one module: `use foxy`.
-
+<div>
+<table>
+<tr>
+<td><b>📄 Parse strings and files</b><br><sub>One single-pass tokenizer; files read in chunks, over 2 GiB too; UTF-8, UTF-16, UTF-32 and Latin-1 sources. Tolerant: the first problem is reported with its line. <a href="https://szaghi.github.io/FoXy/guide/parsing">Parsing</a></sub></td>
+<td><b>🔎 Find what you need</b><br><sub>Tags by name, path or parent; path expressions as <code>select('//boundary[@type="wall"]')</code>; regular expressions on names, contents and attributes; namespaces by <code>{uri}local</code> or with your own prefixes. <a href="https://szaghi.github.io/FoXy/guide/querying">Querying</a> · <a href="https://szaghi.github.io/FoXy/guide/namespaces">Namespaces</a></sub></td>
+</tr>
+<tr>
+<td><b>🔢 Numbers, not strings</b><br><sub>Contents and attributes read and written as integers, reals, logicals or lists, with an error status for a missing or bad value. <a href="https://szaghi.github.io/FoXy/guide/values">Typed values</a></sub></td>
+<td><b>✏️ Edit and save</b><br><sub>Build documents in code; change contents, attributes and names by tag ID; insert and delete tags; save with the prolog kept. <a href="https://szaghi.github.io/FoXy/guide/editing">Editing</a></sub></td>
+</tr>
+<tr>
+<td><b>🖋️ Write any size</b><br><sub><code>xml_writer</code> writes element by element to a file, a unit or memory: layout, escaping, numbers, binary blocks, only well-formed XML. <a href="https://szaghi.github.io/FoXy/guide/writing">Writing</a></sub></td>
+<td><b>🗂️ Huge files, little memory</b><br><sub><code>xml_index</code> keeps the tags without their content, reads contents on demand, stops before raw data. <a href="https://szaghi.github.io/FoXy/guide/index-files">The index</a></sub></td>
+</tr>
+<tr>
+<td><b>📡 Stream with your callbacks</b><br><sub><code>xml_handler</code> calls your start, end and text callbacks in source order: nothing stored, any size, stop when you have what you need. <a href="https://szaghi.github.io/FoXy/guide/events">Streaming parser</a></sub></td>
+<td><b>🆓 Free and portable</b><br><sub>Pure Fortran 2008, no C; gfortran, ifx, nvfortran; fpm, FoBiS, CMake; GPLv3, BSD or MIT. <a href="https://szaghi.github.io/FoXy/guide/installation">Installation</a></sub></td>
+</tr>
+</table>
 </div>
 
-| 📄 **Parse**<br>Strings and files, read in chunks (over 2 GiB too); UTF-8, UTF-16, UTF-32, Latin-1; tolerant, the first problem with its line | 🔎 **Query**<br>By name, path or parent; path expressions (`select`); regular expressions on names, contents, attributes | 🔢 **Typed values**<br>Contents and attributes read and written as integers, reals, logicals, lists, with an error status | ✏️ **Edit and save**<br>Change contents, attributes and names by tag ID; insert and delete tags; the prolog kept |
-|:---:|:---:|:---:|:---:|
-| 🖋️ **Write any size**<br>`xml_writer`, element by element, to a file, a unit or memory; only well-formed XML | 🗂️ **Huge files**<br>`xml_index`: the tags without their content, contents read on demand | 📡 **Streaming parser**<br>`xml_handler`: your callbacks in source order, nothing stored | 🆓 **Free and portable**<br>Pure Fortran 2008, no C; gfortran, ifx, nvfortran; fpm, FoBiS, CMake; GPLv3, BSD, MIT |
+<table>
+<tr>
+<td width="33%"><a href="https://szaghi.github.io/FoXy/guide/parsing"><img src="docs/examples/images/check_wellformed.svg" alt="six XML strings parsed: one well-formed, five each reported with the line and the problem: a duplicate attribute, a second root tag, a stray '&lt;', an invalid UTF-8 byte, a malformed reference"></a><br><sub><b>Tolerant parsing</b>: every malformed source answered with its line and what is wrong</sub></td>
+<td width="33%"><a href="https://szaghi.github.io/FoXy/manual/tutorial/03-walking"><img src="docs/examples/images/solver_3.svg" alt="the outline of case.xml, its 18 tags indented by level with their attributes and contents, then the boundaries found by path, by regular expression and by a path expression"></a><br><sub><b>Walking the tree</b>: the outline of a case file, then its boundaries found three ways</sub></td>
+<td width="33%"><a href="https://szaghi.github.io/FoXy/manual/tutorial/05-writing"><img src="docs/examples/images/solver_5_cat.svg" alt="results.xml as written by xml_writer: three snapshot elements with attributes, an escaped ampersand, lists of numbers and a comment"></a><br><sub><b>Writing results</b>: the file <code>xml_writer</code> wrote, element by element</sub></td>
+</tr>
+</table>
 
-<p align="center"><img src="docs/examples/images/tour.svg" alt="a terminal session of fx, a tool built on FoXy: the tree of a case file, a value read as a number, a path expression, a regular expression, a malformed file and a UTF-16 file streamed through a handler"></p>
+**[Full documentation](https://szaghi.github.io/FoXy/)**: [start](https://szaghi.github.io/FoXy/guide/) · [tutorial](https://szaghi.github.io/FoXy/manual/tutorial/01-first-document) · [cookbook](https://szaghi.github.io/FoXy/manual/cookbook) · [reference](https://szaghi.github.io/FoXy/guide/features) · [API](https://szaghi.github.io/FoXy/api/)
 
->#### [Documentation](https://szaghi.github.io/FoXy/)
-> The [tutorial](https://szaghi.github.io/FoXy/manual/tutorial/01-first-document), the
-> [cookbook](https://szaghi.github.io/FoXy/manual/cookbook) and the
-> [reference](https://szaghi.github.io/FoXy/guide/features) are on the
-> [FoXy website](https://szaghi.github.io/FoXy/).
+</div>
 
 ---
 
 ## Quick start
+
+```bash
+git clone https://github.com/szaghi/FoXy && cd FoXy
+fobis fetch                                                   # PENF, StringiFor, BeFoR64, FACE
+fobis build --mode foxy-static-gnu                            # lib/libfoxy.a, the modules in lib/mod
+fobis build --mode tests-gnu && bash scripts/run_tests.sh     # the tests
+```
+
+or install the latest release into `~/.local` with its one-line installer (the
+[installation page](https://szaghi.github.io/FoXy/guide/installation) has its options: build system, compiler,
+prefix):
+
+```bash
+curl -fsSL https://github.com/szaghi/FoXy/releases/latest/download/install.sh | bash
+```
+
+as a FoBiS dependency, in the `fobos` of your project (then `fobis fetch && fobis build`):
+
+```ini
+[dependencies]
+deps_dir   = src/third_party
+PENF       = https://github.com/szaghi/PENF :: branch=master         # FoXy's own dependencies:
+BeFoR64    = https://github.com/szaghi/BeFoR64 :: branch=master      # fobis fetch is not transitive
+FACE       = https://github.com/szaghi/FACE :: branch=master
+StringiFor = https://github.com/szaghi/StringiFor :: branch=master
+FoXy       = https://github.com/szaghi/FoXy :: branch=master
+```
+
+or as an fpm dependency, in your `fpm.toml`:
+
+```toml
+[dependencies]
+FoXy = { git = "https://github.com/szaghi/FoXy", branch = "master" }
+```
 
 Read the settings of a case file as numbers:
 
@@ -45,68 +105,34 @@ call doc%get_content(id=doc%find(path='case/time/dt'), value=dt)
 call doc%get_content(id=doc%find(path='case/time/steps'), value=steps)
 ```
 
-Learn the rest in the [tutorial](https://szaghi.github.io/FoXy/manual/tutorial/01-first-document),
-or find a task in the [cookbook](https://szaghi.github.io/FoXy/manual/cookbook).
+The [tutorial](https://szaghi.github.io/FoXy/manual/tutorial/01-first-document) builds the input and output of a
+solver in nine short chapters; the [cookbook](https://szaghi.github.io/FoXy/manual/cookbook) has one recipe for each
+"how do I ...?"; the [reference](https://szaghi.github.io/FoXy/guide/features) documents every method and argument.
 
----
+## See it run
 
-## Install
+<p align="center"><img src="docs/examples/images/tour.svg" alt="a terminal session of fx, a tool built on FoXy: the tree of a case file, a value read as a number, a path expression, a regular expression, a malformed file and a UTF-16 file streamed through a handler"></p>
 
-**One-line install**:
-
-```bash
-curl -fsSL https://github.com/szaghi/FoXy/releases/latest/download/install.sh | bash
-```
-
-It installs the latest release into `~/.local` with the build system you choose among those FoXy ships
-(`--build fobis|fpm|cmake`: a menu asks when you do not say), the compiler you name (`--fc`, `--gnu`, `--intel`,
-`--nvidia`), one install per compiler (`lib/foxy/<compiler>-<version>/`, `include/foxy/<compiler>-<version>/`), and
-makes it usable through pkg-config (`pkg-config --cflags --libs foxy`, with `PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig`).
-The release carries FoXy's dependencies (BeFoR64, FACE, PENF, StringiFor), so CMake needs no network. The fobis build
-has a GNU library mode only: with ifx or nvfortran use `--build fpm` or `--build cmake`. Pass options after
-`bash -s --`, e.g. `... | bash -s -- --build cmake --prefix /opt/foxy`; `--help` lists them all, `--uninstall`
-removes the install. The installer is FoBiS's ([One-line installer](https://szaghi.github.io/FoBiS/cookbook/installer)).
-
-**fpm**: add FoXy to your `fpm.toml`.
-
-```toml
-[dependencies]
-FoXy = { git = "https://github.com/szaghi/FoXy" }
-```
-
-**FoBiS**: clone, fetch the dependencies, build the library (`lib/libfoxy.a`, modules in `lib/mod`) or the tests.
-
-```bash
-git clone https://github.com/szaghi/FoXy && cd FoXy
-fobis fetch
-fobis build --mode foxy-static-gnu
-fobis build --mode tests-gnu && bash scripts/run_tests.sh
-```
-
-Then link your program to it:
-
-```bash
-gfortran -I lib/mod my_program.f90 lib/libfoxy.a -o my_program
-```
-
-**CMake**: fetch the dependencies first (`fobis fetch`), then `cmake -S . -B build && cmake --build build`.
-
-See [Installation](https://szaghi.github.io/FoXy/guide/installation) for compilers and options.
-
----
+`fx`, a small command line tool built on FoXy, on the files of the tutorial; the whole tool is one program,
+[`tour.f90`](docs/examples/src/tour.f90).
 
 ## Authors
 
-- Stefano Zaghi — [@szaghi](https://github.com/szaghi)
-- Fortran FOSS Programmers — [https://github.com/Fortran-FOSS-Programmers](https://github.com/Fortran-FOSS-Programmers)
+**[Stefano Zaghi](https://github.com/szaghi)**
+> *Chief Yak Shaver & Serial Library Resurrector* — needed to read one case file, and now keeps a tokenizer that
+> knows UTF-16, Latin-1 and the line of every malformed tag
 
-Contributions are welcome — see the [Contributing](https://szaghi.github.io/FoXy/guide/contributing) page.
+Contributions are welcome: see the [Contributing](https://szaghi.github.io/FoXy/guide/contributing) page.
 
-## Copyrights
+## License
 
-This project is distributed under a multi-licensing system:
+FoXy is available under your choice of license:
 
-- **FOSS projects**: [GPL v3](http://www.gnu.org/licenses/gpl-3.0.html)
-- **Closed source / commercial**: [BSD 2-Clause](http://opensource.org/licenses/BSD-2-Clause), [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause), or [MIT](http://opensource.org/licenses/MIT)
+| License | SPDX | File |
+|---|---|---|
+| GNU General Public License v3 | `GPL-3.0-or-later` | [LICENSE.gpl3.md](LICENSE.gpl3.md) |
+| BSD 2-Clause | `BSD-2-Clause` | [LICENSE.bsd-2.md](LICENSE.bsd-2.md) |
+| BSD 3-Clause | `BSD-3-Clause` | [LICENSE.bsd-3.md](LICENSE.bsd-3.md) |
+| MIT | `MIT` | [LICENSE.mit.md](LICENSE.mit.md) |
 
-> Anyone interested in using, developing, or contributing to FoXy is welcome — pick the license that best fits your needs.
+© [Stefano Zaghi](https://github.com/szaghi)
