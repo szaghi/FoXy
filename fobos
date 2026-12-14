@@ -11,6 +11,8 @@ authors    = Stefano Zaghi
 toolchain     = linux-gnu
 docs_examples = docs/examples
 fpm           = true
+# LFortran, by the Matrix workflow (scripts/ci/matrix.sh; the LFortran CI of the ecosystem, ~/fortran/lfortran-ci.md)
+matrix        = linux-lfortran
 
 # the one-line installer, scripts/install.sh (FoBiS#217): FoXy's static library mode for the fobis build
 [installer]
@@ -33,6 +35,8 @@ modes = tests-gnu
         benchmark-gnu
         benchmark-gnu-profile
         foxy-static-gnu
+        tests-lfortran
+        foxy-static-lfortran
 
 [common-variables]
 $CSHARED_GNU = -DGNU -cpp -c -fPIC -frealloc-lhs
@@ -44,6 +48,8 @@ $DEBUG_GNU   = -DGNU -O0 -g3 -Warray-bounds -Wcharacter-truncation -Wline-trunca
 $DEBUG_INT   = -O0 -debug all -check all -warn all -extend-source 132 -traceback -gen-interfaces -fpe-all=0 -fstack-protector-all -ftrapuv -no-ftz -std08
 $CSTATIC_NV  = -Mpreprocess -c -D_NVF
 $DEBUG_NV    = -O0 -g -C -traceback -Minform=warn -Mstandard
+# LFortran does not preprocess .F90 by itself (--cpp) and reallocates on assignment only with --realloc-lhs-arrays
+$CSTATIC_LF  = -c --cpp --realloc-lhs-arrays
 $OPTIMIZE    = -O2
 $PROFILE     = -pg
 $BENCHSRC    = ./src/lib/ ./src/third_party/ ./benchmarks/
@@ -77,9 +83,20 @@ build_dir = exe
 template  = template-static-nvidia-debug
 build_dir = exe
 
+[tests-lfortran]
+template  = template-static-lfortran
+build_dir = exe
+
 # library (lib/libfoxy.a, modules in lib/mod): used by scripts/docs_examples.sh
 [foxy-static-gnu]
 template  = template-static-gnu
+build_dir = lib
+target    = foxy.f90
+output    = libfoxy.a
+mklib     = static
+
+[foxy-static-lfortran]
+template  = template-static-lfortran
 build_dir = lib
 target    = foxy.f90
 output    = libfoxy.a
@@ -102,6 +119,19 @@ lflags    = $OPTIMIZE $PROFILE
 [template-static-gnu]
 compiler        = gnu
 cflags          = $CSTATIC_GNU $OPTIMIZE
+cflags_heritage = True
+exclude_dirs    = $EXDIRS
+mod_dir         = ./mod/
+obj_dir         = ./obj/
+src             = ./src/
+colors          = True
+quiet           = False
+log             = True
+jobs            = 10
+
+[template-static-lfortran]
+compiler        = lfortran
+cflags          = $CSTATIC_LF $OPTIMIZE
 cflags_heritage = True
 exclude_dirs    = $EXDIRS
 mod_dir         = ./mod/

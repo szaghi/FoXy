@@ -1,0 +1,10 @@
+# The FoXy tests that fail with LFortran, read by scripts/ci/matrix.sh: `name  category  note`.
+# A test that fails and is not listed is a regression; a listed one that passes is fixed: remove it.
+#
+# With LFortran's main at 0.69.0-1421-g4c7b34fa2 (ghcr.io/szaghi/fortran-toolchains:lfortran-0.69) every test builds and
+# 42 of 43 pass. foxy_test_write_tag fails one check, "a failed write is reported": it writes to a unit opened with
+# ACTION='READ' and expects a non-blank IOMSG. LFortran reports the error (iostat 5003) but leaves IOMSG unassigned;
+# gfortran assigns "Cannot write to file opened for READ". The standard does not cover the case: a statement shall not
+# refer to a unit that lacks a property it requires (F2023 12.12), so the write itself is non-conforming. (For the
+# error conditions of conforming statements, an invalid input field or the end of the file, LFortran assigns IOMSG.)
+foxy_test_write_tag  write-to-readonly-unit  the test relies on behaviour outside the standard (F2023 12.12), not an LFortran bug

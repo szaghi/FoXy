@@ -251,6 +251,8 @@ Every workflow is a thin caller of a reusable workflow of `szaghi/fortran-toolch
 `toolchain = linux-gnu` is the `gnu-16.2` image (gfortran 16.2, Open MPI 5.0.11, FoBiS, formal):
 
 - `ci.yml` — every branch push/PR: tests with coverage (`rule --ex makecoverage-analysis`)
+- `matrix.yml` (`matrix = linux-lfortran`) — every branch push/PR: `scripts/ci/matrix.sh` with LFortran (mode
+  `tests-lfortran`), non-blocking: judged against `scripts/ci/lfortran-known-failures.txt`, always exit 0
 - `docs.yml` — after a green CI on the default branch: API docs (`formal`) + VitePress site, deployed to GitHub Pages,
   with CI's coverage and badge (`docs/public/coverage.json`)
 - `fpm.yml` (`fpm = true`) — `fpm test` (the tests declared in `fpm.toml`) and `fpm build --profile release`
