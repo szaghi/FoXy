@@ -8,11 +8,11 @@
 # them and reports in the job summary ($GITHUB_STEP_SUMMARY) and as ::warning:: annotations. Their known failures are
 # listed in scripts/ci/<family>-known-failures.txt (`name  category  note`); against that list a failing test is a
 # regression and a passing one is fixed. Any other family exits with the real status of the build and of the tests.
-# LFortran is non-blocking while scripts/ci/lfortran-known-failures.txt is not empty: at 0.69.0-1421-g4c7b34fa2 it
-# passes 42 of the 43 tests; the one left is a check of foxy_test_write_tag that the standard does not cover (its header).
+# None is non-blocking: LFortran passes FoXy's 43 tests (0.69.0-1421-g4c7b34fa2), once foxy_test_write_tag no longer
+# writes to a unit opened for reading (not conforming, F2023 12.12).
 set -uo pipefail
 
-NONBLOCKING_FAMILIES="lfortran"
+NONBLOCKING_FAMILIES=""
 
 echo "toolchain: $TOOLCHAIN ($TOOLCHAIN_OS, $TOOLCHAIN_FAMILY), FC=$FC"
 compiler=$("$FC" --version 2>&1 | head -1)
